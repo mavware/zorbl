@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return auth()->check()
         ? redirect()->route('crosswords.index')
-        : view('welcome');
+        : redirect()->route('welcome');
 })->name('home');
 
 // Signed-in users who want the marketing page can still reach it here.
