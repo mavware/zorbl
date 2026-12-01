@@ -158,8 +158,18 @@
                     </div>
 
                     <h1 class="font-display md:mb-6 text-4xl leading-[1.02] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                        {{ __('Build a crossword') }}<br class="hidden sm:block">
-                        {{ __('in ten minutes.') }}
+                        <span class="hidden md:inline">
+                            {{ __('Build a crossword') }}<br class="hidden sm:block">
+                            {{ __('in ten minutes.') }}
+                        </span>
+                        <span class="md:hidden">
+                            <span x-show="tab === 'build'">
+                                {{ __('Build a crossword') }}
+                            </span>
+                            <span x-show="tab === 'solve'" x-cloak style="display: none">
+                                {{ __('Browse tons of puzzles') }}
+                            </span>
+                        </span>
                     </h1>
 
                     <p class="hidden md:flex mb-8 max-w-[46ch] text-[17px] leading-relaxed text-ink-muted dark:text-zinc-300">
