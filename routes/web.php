@@ -31,8 +31,10 @@ Route::get('robots.txt', function () {
     // it just wastes crawl budget) and settings/auth endpoints.
     $disallow = [
         '/crosswords', '/solving', '/dashboard', '/settings', '/support',
-        '/favorites', '/leaderboard',
-        '/roadmap', '/contests', '/impersonate',
+        '/favorites', '/leaderboard', '/roadmap', '/contests', '/impersonate',
+        '/admin', '/api/', '/docs/api', '/pulse', '/up',
+        '/forgot-password', '/reset-password', '/two-factor-challenge',
+        '/email/verify', '/auth/', '/passkeys', '/user/', '/sanctum/', '/stripe/',
     ];
 
     $lines = ['User-agent: *'];

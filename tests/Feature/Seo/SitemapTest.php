@@ -259,15 +259,34 @@ test('robots.txt references the sitemap index', function () {
     expect($response->getContent())->toContain('Sitemap: '.route('sitemap'));
 });
 
-test('robots.txt disallows the private app surface but not public pages', function () {
+test('robots.txt disallows the private app surface, admin, api, and auth action endpoints but not public pages', function () {
     $body = $this->get('/robots.txt')->getContent();
 
     expect($body)
         ->toContain('Disallow: /crosswords')
         ->toContain('Disallow: /solving')
         ->toContain('Disallow: /settings')
+        ->toContain('Disallow: /admin')
+        ->toContain('Disallow: /api/')
+        ->toContain('Disallow: /docs/api')
+        ->toContain('Disallow: /pulse')
+        ->toContain('Disallow: /forgot-password')
+        ->toContain('Disallow: /reset-password')
+        ->toContain('Disallow: /auth/')
+        ->toContain('Disallow: /user/')
         ->not->toContain('Disallow: /puzzles')
         ->not->toContain('Disallow: /help')
         ->not->toContain('Disallow: /tools')
-        ->not->toContain('Disallow: /constructors');
+        ->not->toContain('Disallow: /constructors')
+        ->not->toContain('Disallow: /words')
+        ->not->toContain('Disallow: /clues')
+        ->not->toContain('Disallow: /embed');
+});
+
+test('embed solver page includes a noindex meta tag', function () {
+    $crossword = Crossword::factory()->published()->create();
+
+    $this->get(route('embed.solver', $crossword))
+        ->assertOk()
+        ->assertSee('<meta name="robots" content="noindex">', false);
 });
