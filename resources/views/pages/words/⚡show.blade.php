@@ -141,12 +141,13 @@ new class extends Component {
         : __(':word is a :length-letter crossword answer.', ['word' => $this->word->word, 'length' => $this->word->length]);
 @endphp
 <div class="space-y-6">
-    {{-- Rich, indexable pages for words that actually have clues; thin
-         (clue-less) pages are kept out of the index to avoid low-value URLs. --}}
+    {{-- Individual word pages are thin programmatic clue tables, so keep them
+         out of the search index (noindex, follow) while keeping the main
+         /words and /clues catalog tools indexed. --}}
     <x-seo-meta
         :title="$metaTitle"
         :canonical="route('words.show', $this->word)"
-        :noindex="$clueTotal === 0"
+        :noindex="true"
         :description="$metaDescription"
     />
 

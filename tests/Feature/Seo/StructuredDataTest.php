@@ -213,7 +213,7 @@ test('clue library carries a canonical, description and CollectionPage schema', 
         ->and($collection['name'])->toBe('Clues');
 });
 
-test('a word page with clues is indexable and emits DefinedTerm schema', function () {
+test('a word page with clues is noindex and still emits DefinedTerm schema', function () {
     $user = User::factory()->create();
     $word = Word::factory()->word('OCEAN')->create();
     ClueEntry::create(['answer' => 'OCEAN', 'clue' => 'Large body of water', 'user_id' => $user->id, 'status' => ClueEntry::STATUS_APPROVED]);
@@ -223,7 +223,7 @@ test('a word page with clues is indexable and emits DefinedTerm schema', functio
     expect($html)
         ->toContain('<title>OCEAN — Crossword Clues &amp; Answers — '.config('app.name').'</title>')
         ->toContain('<link rel="canonical" href="'.route('words.show', $word).'"')
-        ->not->toContain('name="robots" content="noindex');
+        ->toContain('name="robots" content="noindex');
 
     $term = collect(jsonLdBlocks($html))->firstWhere('@type', 'DefinedTerm');
     expect($term)->not->toBeNull()

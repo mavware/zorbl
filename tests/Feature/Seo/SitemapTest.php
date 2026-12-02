@@ -28,7 +28,7 @@ test('sitemap.xml serves a sitemap index with xml content type', function () {
         ->toContain(route('sitemap.section', 'pages'))
         ->toContain(route('sitemap.section', 'puzzles'))
         ->toContain(route('sitemap.section', 'constructors'))
-        ->toContain(route('sitemap.section', 'words'));
+        ->not->toContain('/sitemaps/words.xml');
 });
 
 test('sitemap index is well-formed xml', function () {
@@ -100,98 +100,25 @@ test('puzzles sitemap lists published puzzles and excludes drafts', function () 
         ->not->toContain(route('puzzles.solve', $draft->id));
 });
 
-// --- Words sitemap ---
+// --- Word pages ---
 
-test('words sitemap lists word pages with enough approved clues and excludes the rest', function () {
-    $threshold = SitemapController::MIN_APPROVED_CLUES_FOR_WORDS;
+test('words sitemap section returns 404 and individual word pages are noindex', function () {
+    $this->get('/sitemaps/words.xml')->assertNotFound();
 
-    $clued = Word::factory()->word('APPLE')->create();
-    ClueEntry::factory()->standalone()->count($threshold)->create(['answer' => 'APPLE', 'status' => ClueEntry::STATUS_APPROVED]);
-
-    $thin = Word::factory()->word('FIG')->create();
-    ClueEntry::factory()->standalone()->count($threshold - 1)->create(['answer' => 'FIG', 'status' => ClueEntry::STATUS_APPROVED]);
-
-    $pendingOnly = Word::factory()->word('PEAR')->create();
-    ClueEntry::factory()->standalone()->count($threshold)->create(['answer' => 'PEAR', 'status' => ClueEntry::STATUS_PENDING]);
-
-    $bare = Word::factory()->word('PLUM')->create();
-
-    $xml = $this->get('/sitemaps/words.xml')->getContent();
-
-    expect($xml)
-        ->toContain(route('words.show', $clued))
-        ->not->toContain(route('words.show', $thin))
-        ->not->toContain(route('words.show', $pendingOnly))
-        ->not->toContain(route('words.show', $bare));
-});
-
-test('a thin word page stays indexable even though the sitemap does not promote it', function () {
-    $word = Word::factory()->word('FIG')->create();
-    ClueEntry::factory()->standalone()->create(['answer' => 'FIG', 'status' => ClueEntry::STATUS_APPROVED]);
-
-    expect($this->get('/sitemaps/words.xml')->getContent())->not->toContain(route('words.show', $word));
+    $word = Word::factory()->word('APPLE')->create();
+    ClueEntry::factory()->standalone()->count(5)->create(['answer' => 'APPLE', 'status' => ClueEntry::STATUS_APPROVED]);
 
     $this->get(route('words.show', $word))
         ->assertOk()
-        ->assertDontSee('name="robots" content="noindex', false);
-});
-
-test('words sitemap entries use the latest approved clue as lastmod', function () {
-    Word::factory()->word('APPLE')->create();
-
-    $this->travelTo('2026-01-05 12:00:00');
-    ClueEntry::factory()->standalone()->count(SitemapController::MIN_APPROVED_CLUES_FOR_WORDS - 1)->create(['answer' => 'APPLE', 'status' => ClueEntry::STATUS_APPROVED]);
-
-    $this->travelTo('2026-03-20 12:00:00');
-    ClueEntry::factory()->standalone()->create(['answer' => 'APPLE', 'status' => ClueEntry::STATUS_APPROVED]);
-
-    $this->travelTo('2026-06-01 12:00:00');
-    ClueEntry::factory()->standalone()->create(['answer' => 'APPLE', 'status' => ClueEntry::STATUS_PENDING]);
-
-    $xml = $this->get('/sitemaps/words.xml')->getContent();
-
-    expect($xml)->toContain(
-        '<loc>'.htmlspecialchars(route('words.show', 'APPLE'), ENT_XML1).'</loc><lastmod>2026-03-20</lastmod>'
-    );
+        ->assertSee('name="robots" content="noindex, follow"', false);
 });
 
 // --- Cache invalidation ---
 
-test('approving a clue invalidates the words sitemap cache', function () {
-    $word = Word::factory()->word('APPLE')->create();
-    ClueEntry::factory()->standalone()->count(SitemapController::MIN_APPROVED_CLUES_FOR_WORDS - 1)->create(['answer' => 'APPLE', 'status' => ClueEntry::STATUS_APPROVED]);
-    $clue = ClueEntry::factory()->standalone()->create(['answer' => 'APPLE', 'status' => ClueEntry::STATUS_PENDING]);
-
-    $without = $this->get('/sitemaps/words.xml')->getContent();
-    expect($without)->not->toContain(route('words.show', $word));
-    expect(Cache::has(SitemapController::CACHE_KEY_WORDS))->toBeTrue();
-
-    $clue->update(['clue' => 'Fruit with a core']);
-    expect(Cache::has(SitemapController::CACHE_KEY_WORDS))->toBeTrue();
-
-    $clue->update(['status' => ClueEntry::STATUS_APPROVED]);
-    expect(Cache::has(SitemapController::CACHE_KEY_WORDS))->toBeFalse();
-    expect(Cache::has(SitemapController::CACHE_KEY_INDEX))->toBeFalse();
-
-    expect($this->get('/sitemaps/words.xml')->getContent())->toContain(route('words.show', $word));
-});
-
-test('deleting an approved clue invalidates the words sitemap cache', function () {
-    $word = Word::factory()->word('APPLE')->create();
-    $clue = ClueEntry::factory()->standalone()->count(SitemapController::MIN_APPROVED_CLUES_FOR_WORDS)->create(['answer' => 'APPLE', 'status' => ClueEntry::STATUS_APPROVED])->first();
-
-    expect($this->get('/sitemaps/words.xml')->getContent())->toContain(route('words.show', $word));
-
-    $clue->delete();
-    expect(Cache::has(SitemapController::CACHE_KEY_WORDS))->toBeFalse();
-
-    expect($this->get('/sitemaps/words.xml')->getContent())->not->toContain(route('words.show', $word));
-});
-
 test('child sitemaps are well-formed xml', function () {
     Crossword::factory()->published()->count(3)->create();
 
-    foreach (['pages', 'puzzles', 'constructors', 'words'] as $section) {
+    foreach (array_keys(SitemapController::SECTIONS) as $section) {
         $xml = $this->get("/sitemaps/{$section}.xml")->getContent();
 
         libxml_use_internal_errors(true);
