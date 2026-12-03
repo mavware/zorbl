@@ -217,7 +217,7 @@ class Commands extends Page
                         );
                     }),
                 Group::make()
-                    ->columns(2)
+                    ->columns()
                     ->schema([
                         $side('width')
                             ->label('Width')
