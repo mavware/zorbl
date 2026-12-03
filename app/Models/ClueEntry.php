@@ -37,6 +37,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read int|null $reports_count
  * @property-read User $user
  * @property-read User|null $reviewer
+ * @property-read Word|null $word
  *
  * @method static ClueEntryFactory factory($count = null, $state = [])
  * @method static Builder pending()
@@ -111,6 +112,14 @@ class ClueEntry extends Model
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    /**
+     * @return BelongsTo<Word, $this>
+     */
+    public function word(): BelongsTo
+    {
+        return $this->belongsTo(Word::class, 'answer', 'word');
     }
 
     /**

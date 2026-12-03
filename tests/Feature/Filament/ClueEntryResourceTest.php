@@ -1,8 +1,10 @@
 <?php
 
 use App\Filament\Resources\ClueEntries\Pages\ListClueEntries;
+use App\Filament\Resources\Words\WordResource;
 use App\Models\ClueEntry;
 use App\Models\User;
+use App\Models\Word;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -135,4 +137,17 @@ test('admin can sort clue entries by the number of quality issues', function () 
         ->assertCanSeeTableRecords([$clean, $oneIssue, $twoIssues], inOrder: true)
         ->sortTable('quality_issues', 'desc')
         ->assertCanSeeTableRecords([$twoIssues, $oneIssue, $clean], inOrder: true);
+});
+
+test('clicking a word in the clues table links to the word edit page', function () {
+    $word = Word::factory()->word('OCEAN')->create();
+    $linkedEntry = ClueEntry::factory()->create(['answer' => 'OCEAN', 'status' => ClueEntry::STATUS_PENDING]);
+    $unlinkedEntry = ClueEntry::factory()->create(['answer' => 'UNLISTED', 'status' => ClueEntry::STATUS_PENDING]);
+
+    $editUrl = WordResource::getUrl('edit', ['record' => $word]);
+
+    Livewire::test(ListClueEntries::class)
+        ->assertTableColumnExists('answer')
+        ->assertSeeHtml("href=\"{$editUrl}\"")
+        ->assertCanSeeTableRecords([$linkedEntry, $unlinkedEntry]);
 });

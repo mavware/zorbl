@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ClueEntries\Tables;
 
 use App\Enums\PuzzlePublication;
+use App\Filament\Resources\Words\WordResource;
 use App\Models\ClueEntry;
 use App\Services\ClueQualityChecker;
 use Filament\Actions\Action;
@@ -25,11 +26,16 @@ class ClueEntriesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('word'))
             ->columns([
                 TextColumn::make('answer')
                     ->searchable()
                     ->sortable()
-                    ->fontFamily('mono'),
+                    ->fontFamily('mono')
+                    ->url(fn (ClueEntry $record): ?string => $record->word !== null
+                        ? WordResource::getUrl('edit', ['record' => $record->word])
+                        : null)
+                    ->color(fn (ClueEntry $record): ?string => $record->word !== null ? 'primary' : null),
                 TextColumn::make('clue')
                     ->searchable()
                     ->wrap(),
