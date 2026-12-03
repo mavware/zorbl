@@ -11,6 +11,7 @@ use App\Support\TemplateTargets;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
+use Filament\Schemas\Components\Group;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
@@ -214,13 +215,18 @@ class Commands extends Page
                             ])->render(),
                         );
                     }),
-                $side('width')
-                    ->label('Width')
-                    ->required(),
-                $side('height')
-                    ->label('Height')
-                    ->placeholder('Same as width')
-                    ->helperText('Leave blank for a square grid.'),
+                Group::make()
+                    ->schema([
+                        $side('width')
+                            ->columnSpan(1)
+                            ->label('Width')
+                            ->required(),
+                        $side('height')
+                            ->columnSpan(1)
+                            ->label('Height')
+                            ->placeholder('Same as width')
+                            ->helperText('Leave blank for a square grid.'),
+                    ]),
                 Select::make('style')
                     ->options(collect(TemplateGeneratorStyle::cases())
                         ->mapWithKeys(fn (TemplateGeneratorStyle $style): array => [$style->value => $style->label()])
