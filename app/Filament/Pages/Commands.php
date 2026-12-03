@@ -10,10 +10,10 @@ use App\Models\Template;
 use App\Support\TemplateTargets;
 use BackedEnum;
 use Filament\Actions\Action;
-use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
@@ -200,16 +200,23 @@ class Commands extends Page
             ->modalSubmitActionLabel('Run')
             ->fillForm(['width' => 15, 'height' => null, 'style' => TemplateGeneratorStyle::Standard->value, 'count' => 1, 'seed' => null, 'activate' => false])
             ->schema([
+                TextEntry::make('missing_template_sizes')
+                    ->label('Sizes without accepted templates')
+                    ->state(function (TextEntry $component): HtmlString {
+                        $containerPath = $component->getContainer()->getStatePath();
+                        $prefix = filled($containerPath) ? "{$containerPath}." : '';
+
+                        return new HtmlString(
+                            view('filament.components.missing-template-sizes', [
+                                'sizes' => $this->missingTemplateSizes(),
+                                'widthPath' => "{$prefix}width",
+                                'heightPath' => "{$prefix}height",
+                            ])->render(),
+                        );
+                    }),
                 $side('width')
                     ->label('Width')
                     ->required(),
-                Placeholder::make('missing_template_sizes')
-                    ->label('Sizes without accepted templates')
-                    ->content(fn (): HtmlString => new HtmlString(
-                        view('filament.components.missing-template-sizes', [
-                            'sizes' => $this->missingTemplateSizes(),
-                        ])->render(),
-                    )),
                 $side('height')
                     ->label('Height')
                     ->placeholder('Same as width')
@@ -258,7 +265,7 @@ class Commands extends Page
      * All width×height combinations within the modal's size range that do not
      * yet have an active (accepted) template.
      *
-     * @return list<string>
+     * @return list<array{label: string, width: int, height: int}>
      */
     private function missingTemplateSizes(): array
     {
@@ -275,10 +282,14 @@ class Commands extends Page
 
         for ($width = TemplateTargets::MIN_SIZE; $width <= self::MAX_GENERATE_SIZE; $width++) {
             for ($height = TemplateTargets::MIN_SIZE; $height <= self::MAX_GENERATE_SIZE; $height++) {
-                $size = "{$width}×{$height}";
+                $label = "{$width}×{$height}";
 
-                if (! isset($accepted[$size])) {
-                    $missing[] = $size;
+                if (! isset($accepted[$label])) {
+                    $missing[] = [
+                        'label' => $label,
+                        'width' => $width,
+                        'height' => $height,
+                    ];
                 }
             }
         }

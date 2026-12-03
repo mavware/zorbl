@@ -167,7 +167,7 @@ test('the generate templates action caps the count and the size', function (): v
     expect(Template::count())->toBe(0);
 });
 
-test('the generate templates modal lists height and width combinations without accepted templates above the height input', function (): void {
+test('the generate templates modal lists height and width combinations without accepted templates above the width input and wires click to fill', function (): void {
     Template::factory()->square(5)->create(['is_active' => true]);
     Template::factory()->create([
         'width' => 7,
@@ -183,17 +183,17 @@ test('the generate templates modal lists height and width combinations without a
 
     $html = $component->getMountedActionModalHtml();
     $missingPos = strpos($html, 'data-test="missing-template-sizes"');
-    $widthPos = strpos($html, 'Width');
-    $heightPos = strpos($html, 'Leave blank for a square grid.');
+    $widthInputPos = strpos($html, 'wire:model="mountedActions.0.data.width"');
+    $heightInputPos = strpos($html, 'wire:model="mountedActions.0.data.height"');
 
     expect($missingPos)->not->toBeFalse()
-        ->and($widthPos)->not->toBeFalse()
-        ->and($heightPos)->not->toBeFalse()
-        ->and($missingPos)->toBeGreaterThan($widthPos)
-        ->and($missingPos)->toBeLessThan($heightPos);
+        ->and($widthInputPos)->not->toBeFalse()
+        ->and($heightInputPos)->not->toBeFalse()
+        ->and($missingPos)->toBeLessThan($widthInputPos)
+        ->and($widthInputPos)->toBeLessThan($heightInputPos);
 
-    preg_match_all('/\b\d+×\d+\b/u', substr($html, $missingPos, $heightPos - $missingPos), $matches);
-    $displayedSizes = $matches[0];
+    preg_match_all('/data-size="(\d+×\d+)"/u', substr($html, $missingPos, $widthInputPos - $missingPos), $matches);
+    $displayedSizes = $matches[1];
 
     $sidesCount = Commands::MAX_GENERATE_SIZE - TemplateTargets::MIN_SIZE + 1;
     $expectedMissing = ($sidesCount * $sidesCount) - 2;
@@ -205,6 +205,11 @@ test('the generate templates modal lists height and width combinations without a
         ->not->toContain('7×9');
 
     $component->assertMountedActionModalSee("{$expectedMissing} width×height combinations without an accepted template.");
+
+    expect($html)
+        ->toContain("widthPath: 'mountedActions.0.data.width'")
+        ->toContain("heightPath: 'mountedActions.0.data.height'")
+        ->toContain('x-on:click="selectSize(9, 7)"');
 });
 
 test('the generate templates modal notes when every size has an accepted template', function (): void {
