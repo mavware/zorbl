@@ -11,6 +11,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
@@ -22,6 +23,10 @@ class TemplatesTable
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
+                ViewColumn::make('thumbnail')
+                    ->label(__('Thumbnail'))
+                    ->view('filament.tables.columns.template-thumbnail')
+                    ->width('1%'),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),

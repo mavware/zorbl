@@ -431,3 +431,29 @@ test('admin can activate and deactivate templates in bulk', function () {
     expect($drafts[0]->refresh()->is_active)->toBeFalse()
         ->and($drafts[1]->refresh()->is_active)->toBeTrue();
 });
+
+test('templates table renders a proportional thumbnail with blocks and bars', function () {
+    $grid = TemplateFactory::openGrid(7, 14);
+    $grid[0][1] = '#';
+
+    $template = Template::factory()->create([
+        'name' => 'Tall Barred',
+        'width' => 7,
+        'height' => 14,
+        'grid' => $grid,
+        'styles' => [
+            '1,2' => ['bars' => ['right']],
+        ],
+    ]);
+
+    Livewire::test(ListTemplates::class)
+        ->assertCanSeeTableRecords([$template])
+        ->assertTableColumnExists('thumbnail')
+        ->assertSee('data-test="template-thumbnail"', false)
+        ->assertSee('viewBox="0 0 7 14"', false)
+        ->assertSee('width="28"', false)
+        ->assertSee('height="56"', false)
+        ->assertSee('aria-label="Tall Barred (7×14)"', false)
+        ->assertSee('<rect x="1" y="0" width="1" height="1" fill="rgb(39 39 42)" />', false)
+        ->assertSee('stroke="rgb(20 184 166)"', false);
+});
