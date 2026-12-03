@@ -46,7 +46,7 @@ class Commands extends Page
     /**
      * Most templates one generation run may build; annealing takes several seconds each at the larger sizes.
      */
-    public const int MAX_GENERATE_TEMPLATES = 3;
+    public const int MAX_GENERATE_TEMPLATES = 5;
 
     /**
      * Largest side a grid generated inside the request may have; the Templates page queues anything bigger.
