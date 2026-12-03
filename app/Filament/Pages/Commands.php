@@ -6,9 +6,11 @@ use App\Enums\ClueSource;
 use App\Enums\PuzzlePublication;
 use App\Enums\TemplateGeneratorStyle;
 use App\Jobs\GenerateTemplateDrafts;
+use App\Models\Template;
 use App\Support\TemplateTargets;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -16,6 +18,7 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\HtmlString;
 
 /**
  * Runs maintenance Artisan commands from the admin panel and shows their output.
@@ -200,6 +203,13 @@ class Commands extends Page
                 $side('width')
                     ->label('Width')
                     ->required(),
+                Placeholder::make('missing_template_sizes')
+                    ->label('Sizes without accepted templates')
+                    ->content(fn (): HtmlString => new HtmlString(
+                        view('filament.components.missing-template-sizes', [
+                            'sizes' => $this->missingTemplateSizes(),
+                        ])->render(),
+                    )),
                 $side('height')
                     ->label('Height')
                     ->placeholder('Same as width')
@@ -242,6 +252,38 @@ class Commands extends Page
                     '--activate' => (bool) $data['activate'],
                 ], fn (mixed $value): bool => $value !== null));
             });
+    }
+
+    /**
+     * All width×height combinations within the modal's size range that do not
+     * yet have an active (accepted) template.
+     *
+     * @return list<string>
+     */
+    private function missingTemplateSizes(): array
+    {
+        $accepted = Template::query()
+            ->where('is_active', true)
+            ->whereBetween('width', [TemplateTargets::MIN_SIZE, self::MAX_GENERATE_SIZE])
+            ->whereBetween('height', [TemplateTargets::MIN_SIZE, self::MAX_GENERATE_SIZE])
+            ->select(['width', 'height'])
+            ->distinct()
+            ->get()
+            ->mapWithKeys(fn (Template $template): array => ["{$template->width}×{$template->height}" => true]);
+
+        $missing = [];
+
+        for ($width = TemplateTargets::MIN_SIZE; $width <= self::MAX_GENERATE_SIZE; $width++) {
+            for ($height = TemplateTargets::MIN_SIZE; $height <= self::MAX_GENERATE_SIZE; $height++) {
+                $size = "{$width}×{$height}";
+
+                if (! isset($accepted[$size])) {
+                    $missing[] = $size;
+                }
+            }
+        }
+
+        return $missing;
     }
 
     /**

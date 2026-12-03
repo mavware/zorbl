@@ -6,6 +6,8 @@ use App\Models\Template;
 use App\Models\User;
 use App\Models\Word;
 use App\Services\WordListImporter;
+use App\Support\TemplateTargets;
+use Database\Factories\TemplateFactory;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Role;
@@ -163,4 +165,71 @@ test('the generate templates action caps the count and the size', function (): v
         ->assertHasFormErrors(['width' => 'max', 'count' => 'max']);
 
     expect(Template::count())->toBe(0);
+});
+
+test('the generate templates modal lists height and width combinations without accepted templates above the height input', function (): void {
+    Template::factory()->square(5)->create(['is_active' => true]);
+    Template::factory()->create([
+        'width' => 7,
+        'height' => 9,
+        'grid' => TemplateFactory::openGrid(7, 9),
+        'is_active' => true,
+    ]);
+    Template::factory()->square(6)->inactive()->create();
+    Template::factory()->square(8)->create(['is_active' => true])->delete();
+
+    $component = Livewire::test(Commands::class)
+        ->mountAction('generateTemplates');
+
+    $html = $component->getMountedActionModalHtml();
+    $missingPos = strpos($html, 'data-test="missing-template-sizes"');
+    $widthPos = strpos($html, 'Width');
+    $heightPos = strpos($html, 'Leave blank for a square grid.');
+
+    expect($missingPos)->not->toBeFalse()
+        ->and($widthPos)->not->toBeFalse()
+        ->and($heightPos)->not->toBeFalse()
+        ->and($missingPos)->toBeGreaterThan($widthPos)
+        ->and($missingPos)->toBeLessThan($heightPos);
+
+    preg_match_all('/\b\d+×\d+\b/u', substr($html, $missingPos, $heightPos - $missingPos), $matches);
+    $displayedSizes = $matches[0];
+
+    $sidesCount = Commands::MAX_GENERATE_SIZE - TemplateTargets::MIN_SIZE + 1;
+    $expectedMissing = ($sidesCount * $sidesCount) - 2;
+
+    expect($displayedSizes)
+        ->toHaveCount($expectedMissing)
+        ->toContain('6×6', '8×8', '9×7')
+        ->not->toContain('5×5')
+        ->not->toContain('7×9');
+
+    $component->assertMountedActionModalSee("{$expectedMissing} width×height combinations without an accepted template.");
+});
+
+test('the generate templates modal notes when every size has an accepted template', function (): void {
+    $rows = [];
+    $now = now();
+
+    for ($width = TemplateTargets::MIN_SIZE; $width <= Commands::MAX_GENERATE_SIZE; $width++) {
+        for ($height = TemplateTargets::MIN_SIZE; $height <= Commands::MAX_GENERATE_SIZE; $height++) {
+            $rows[] = [
+                'name' => "T {$width}x{$height}",
+                'width' => $width,
+                'height' => $height,
+                'grid' => json_encode([[0]]),
+                'min_word_length' => 3,
+                'sort_order' => 0,
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+    }
+
+    Template::query()->insert($rows);
+
+    Livewire::test(Commands::class)
+        ->mountAction('generateTemplates')
+        ->assertMountedActionModalSee('Every size from 5×5 to 21×21 has an accepted template.');
 });
