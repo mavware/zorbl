@@ -192,7 +192,8 @@ class Commands extends Page
             ->numeric()
             ->integer()
             ->minValue(TemplateTargets::MIN_SIZE)
-            ->maxValue(self::MAX_GENERATE_SIZE);
+            ->maxValue(self::MAX_GENERATE_SIZE)
+            ->columnSpan(1);
 
         return Action::make('generateTemplates')
             ->label('Run templates:generate')
@@ -216,13 +217,12 @@ class Commands extends Page
                         );
                     }),
                 Group::make()
+                    ->columns(2)
                     ->schema([
                         $side('width')
-                            ->columnSpan(1)
                             ->label('Width')
                             ->required(),
                         $side('height')
-                            ->columnSpan(1)
                             ->label('Height')
                             ->placeholder('Same as width')
                             ->helperText('Leave blank for a square grid.'),
