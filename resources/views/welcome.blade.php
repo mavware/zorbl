@@ -109,6 +109,7 @@
                         ['name' => 'Trending Puzzles', 'description' => 'The crosswords people are playing right now.', 'url' => route('puzzles.index')],
                         ['name' => 'Words', 'description' => 'Search crossword answers by length and letter pattern.', 'url' => route('words.index')],
                         ['name' => 'Clues', 'description' => 'Browse how constructors have clued any answer.', 'url' => route('clues.index')],
+                        ['name' => 'File Converter', 'description' => 'Convert crossword puzzles between .puz, .jpz, and .ipuz formats for free.', 'url' => route('tools.convert')],
                     ])->map(fn ($item, $i) => [
                         '@type' => 'SiteNavigationElement',
                         'position' => $i + 1,
@@ -364,9 +365,9 @@
         <section class="border-t border-line-soft bg-ground dark:bg-zinc-950/60 py-24">
             <div class="mx-auto max-w-6xl px-6">
                 <h2 class="text-center text-3xl font-bold tracking-tight sm:text-4xl">Free reference tools — no account needed</h2>
-                <p class="mx-auto mt-4 max-w-2xl text-center text-ink-faint">Two open libraries for constructors and solvers alike. Search them anytime, sign-in optional.</p>
+                <p class="mx-auto mt-4 max-w-2xl text-center text-ink-faint">Open libraries and utilities for constructors and solvers alike. Use them anytime, sign-in optional.</p>
 
-                <div class="mt-16 grid gap-6 sm:grid-cols-2">
+                <div class="mt-16 grid gap-6 lg:grid-cols-3">
                     {{-- Words --}}
                     <a href="{{ route('words.index') }}" class="group flex flex-col rounded-2xl border border-line dark:border-zinc-800 bg-panel dark:bg-zinc-900/bg-zinc-900/50 p-8 transition hover:border-amber-500/40 dark:hover:bg-zinc-900">
                         <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-500">
@@ -374,7 +375,7 @@
                         </div>
                         <h3 class="mt-5 text-xl font-bold text-ink">Words</h3>
                         <p class="mt-2 text-sm text-ink-faint">Stuck on a fill? Search hundreds of thousands of crossword answers by length and pattern — <code class="rounded bg-zinc-200 dark:bg-zinc-800 px-1 text-xs text-amber-ink">C?T</code> or <code class="rounded bg-zinc-200 dark:bg-zinc-800 px-1 text-xs text-amber-ink">S*E</code> — with clue counts and fill scores for each entry.</p>
-                        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-500">Search the catalog
+                        <span class="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-500">Search the catalog
                             <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
                         </span>
                     </a>
@@ -386,7 +387,19 @@
                         </div>
                         <h3 class="mt-5 text-xl font-bold text-ink">Clues</h3>
                         <p class="mt-2 text-sm text-ink-faint">See how constructors have clued any answer. Search a community library of crossword clues for inspiration, or add your own to help the next puzzle-maker.</p>
-                        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-500">Browse the library
+                        <span class="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-500">Browse the library
+                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </span>
+                    </a>
+
+                    {{-- File Converter --}}
+                    <a href="{{ route('tools.convert') }}" class="group flex flex-col rounded-2xl border border-line dark:border-zinc-800 bg-panel dark:bg-zinc-900/50 p-8 transition hover:border-amber-500/40 dark:hover:bg-zinc-900">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-500">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" /></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-ink">File Converter</h3>
+                        <p class="mt-2 text-sm text-ink-faint">Convert crossword puzzles between <code class="rounded bg-zinc-200 dark:bg-zinc-800 px-1 text-xs text-amber-ink">.puz</code>, <code class="rounded bg-zinc-200 dark:bg-zinc-800 px-1 text-xs text-amber-ink">.jpz</code>, and <code class="rounded bg-zinc-200 dark:bg-zinc-800 px-1 text-xs text-amber-ink">.ipuz</code> — or import from PDF — right in your browser.</p>
+                        <span class="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-500">Convert a file
                             <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
                         </span>
                     </a>
@@ -504,6 +517,7 @@
                     <a href="{{ route('puzzles.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Trending Puzzles</a>
                     <a href="{{ route('words.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Words</a>
                     <a href="{{ route('clues.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Clues</a>
+                    <a href="{{ route('tools.convert') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Converter</a>
                     <a href="{{ route('help.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Help</a>
                     <a href="{{ route('roadmap.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Roadmap</a>
                     <a href="{{ route('legal.terms') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Terms</a>

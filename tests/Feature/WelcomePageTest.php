@@ -24,15 +24,17 @@ test('welcome page renders for guests with hero, register CTA, and SEO meta', fu
         ->assertSee('<meta name="twitter:card"', false);
 });
 
-test('welcome page promotes the word catalog and clue library', function () {
+test('welcome page promotes the word catalog, clue library, and file converter', function () {
     $response = $this->get('/');
 
     $response->assertOk()
         ->assertSee('Free reference tools', false)
         ->assertSee('Words', false)
         ->assertSee('Clues', false)
+        ->assertSee('File Converter', false)
         ->assertSee(route('words.index'), false)
-        ->assertSee(route('clues.index'), false);
+        ->assertSee(route('clues.index'), false)
+        ->assertSee(route('tools.convert'), false);
 });
 
 test('the home route sends signed-in users to their dashboard', function () {
@@ -118,4 +120,13 @@ test('low solve counts are suppressed even when other stats appear', function ()
     $response->assertOk()
         ->assertSee('puzzles published', false)
         ->assertDontSee('solves this week', false);
+});
+
+test('welcome view renders the file converter card and footer link', function () {
+    $response = $this->get(route('welcome'));
+
+    $response->assertOk()
+        ->assertSee('File Converter', false)
+        ->assertSee('Convert a file', false)
+        ->assertSee(route('tools.convert'), false);
 });

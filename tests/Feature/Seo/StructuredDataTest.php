@@ -128,11 +128,34 @@ test('welcome page graph includes Organization and site navigation for key secti
 
     $nav = collect($graph['@graph'])->firstWhere('@type', 'ItemList');
     $navNames = collect($nav['itemListElement'])->pluck('name');
+    $navUrls = collect($nav['itemListElement'])->pluck('url');
 
     expect($navNames)->toContain('Build a Crossword')
         ->toContain('Puzzle of the Day')
         ->toContain('Newest Puzzles')
-        ->toContain('Trending Puzzles');
+        ->toContain('Trending Puzzles')
+        ->toContain('Words')
+        ->toContain('Clues')
+        ->toContain('File Converter')
+        ->and($navUrls)->toContain(route('tools.convert'));
+});
+
+test('welcome route graph includes File Converter in site navigation', function () {
+    $html = $this->get(route('welcome'))->getContent();
+
+    $graph = collect(jsonLdBlocks($html))
+        ->firstWhere(fn ($block) => isset($block['@graph']));
+
+    expect($graph)->not->toBeNull();
+
+    $nav = collect($graph['@graph'])->firstWhere('@type', 'ItemList');
+    $navNames = collect($nav['itemListElement'])->pluck('name');
+    $navUrls = collect($nav['itemListElement'])->pluck('url');
+
+    expect($navNames)->toContain('Words')
+        ->toContain('Clues')
+        ->toContain('File Converter')
+        ->and($navUrls)->toContain(route('tools.convert'));
 });
 
 test('word catalog carries a canonical, description and CollectionPage ItemList', function () {
