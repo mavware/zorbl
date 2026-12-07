@@ -93,6 +93,9 @@ class SitemapController extends Controller
         $urls[] = $this->urlEntry(route('words.index'), now(), 'weekly', '0.7');
         $urls[] = $this->urlEntry(route('clues.index'), now(), 'daily', '0.7');
         $urls[] = $this->urlEntry(route('tools.convert'), null, 'monthly', '0.8');
+        $urls[] = $this->urlEntry(route('tools.pdf'), null, 'monthly', '0.8');
+        $urls[] = $this->urlEntry(route('tools.validate'), null, 'monthly', '0.8');
+        $urls[] = $this->urlEntry(route('tools.maker'), null, 'monthly', '0.8');
         $urls[] = $this->urlEntry(route('help.index'), now(), 'weekly', '0.6');
         $urls[] = $this->urlEntry(route('legal.terms'), null, 'yearly', '0.2');
         $urls[] = $this->urlEntry(route('legal.privacy'), null, 'yearly', '0.2');

@@ -75,6 +75,9 @@ Route::livewire('dmca', 'pages::legal.dmca')->name('legal.dmca');
 
 // Public tools (no auth required)
 Route::livewire('tools/convert', 'pages::tools.convert')->name('tools.convert');
+Route::livewire('tools/pdf', 'pages::tools.pdf')->name('tools.pdf');
+Route::livewire('tools/validate', 'pages::tools.validate')->name('tools.validate');
+Route::livewire('tools/maker', 'pages::tools.maker')->name('tools.maker');
 
 // Public puzzle browsing (no auth required)
 Route::livewire('puzzles', 'pages::puzzles.index')->name('puzzles.index');

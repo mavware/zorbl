@@ -455,6 +455,16 @@ class extends Component {
                 </a>
             @endauth
         </div>
+
+        {{-- Related tools --}}
+        <div class="mt-6 rounded-xl border border-line dark:border-zinc-800 bg-panel dark:bg-zinc-900/40 p-5 text-center">
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-faint">{{ __('More free crossword tools') }}</p>
+            <div class="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium">
+                <a href="{{ route('tools.pdf') }}" wire:navigate class="text-amber-ink hover:underline">{{ __('PDF Printer') }}</a>
+                <a href="{{ route('tools.validate') }}" wire:navigate class="text-amber-ink hover:underline">{{ __('File Validator') }}</a>
+                <a href="{{ route('tools.maker') }}" wire:navigate class="text-amber-ink hover:underline">{{ __('Crossword Maker') }}</a>
+            </div>
+        </div>
     </div>
 
     {{-- Lossy export warning modal --}}

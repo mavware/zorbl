@@ -15,7 +15,10 @@ test('pages start visitors with no stored preference on dark before flux applies
         ], false);
 })->with([
     'welcome page' => ['home', false],
-    'public layout' => ['tools.convert', false],
+    'public layout (converter)' => ['tools.convert', false],
+    'public layout (pdf)' => ['tools.pdf', false],
+    'public layout (validate)' => ['tools.validate', false],
+    'public layout (maker)' => ['tools.maker', false],
     'auth layout' => ['login', false],
     'app layout' => ['appearance.edit', true],
 ]);

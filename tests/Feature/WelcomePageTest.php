@@ -24,17 +24,23 @@ test('welcome page renders for guests with hero, register CTA, and SEO meta', fu
         ->assertSee('<meta name="twitter:card"', false);
 });
 
-test('welcome page promotes the word catalog, clue library, and file converter', function () {
+test('welcome page promotes the reference libraries and crossword tools', function () {
     $response = $this->get('/');
 
     $response->assertOk()
         ->assertSee('Free reference tools', false)
         ->assertSee('Words', false)
         ->assertSee('Clues', false)
+        ->assertSee('Crossword Maker', false)
         ->assertSee('File Converter', false)
+        ->assertSee('PDF Printer', false)
+        ->assertSee('File Validator', false)
         ->assertSee(route('words.index'), false)
         ->assertSee(route('clues.index'), false)
-        ->assertSee(route('tools.convert'), false);
+        ->assertSee(route('tools.maker'), false)
+        ->assertSee(route('tools.convert'), false)
+        ->assertSee(route('tools.pdf'), false)
+        ->assertSee(route('tools.validate'), false);
 });
 
 test('the home route sends signed-in users to their dashboard', function () {

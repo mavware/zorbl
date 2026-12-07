@@ -136,8 +136,14 @@ test('welcome page graph includes Organization and site navigation for key secti
         ->toContain('Trending Puzzles')
         ->toContain('Words')
         ->toContain('Clues')
+        ->toContain('Crossword Maker')
         ->toContain('File Converter')
-        ->and($navUrls)->toContain(route('tools.convert'));
+        ->toContain('PDF Printer')
+        ->toContain('File Validator')
+        ->and($navUrls)->toContain(route('tools.maker'))
+        ->and($navUrls)->toContain(route('tools.convert'))
+        ->and($navUrls)->toContain(route('tools.pdf'))
+        ->and($navUrls)->toContain(route('tools.validate'));
 });
 
 test('welcome route graph includes File Converter in site navigation', function () {
@@ -154,8 +160,14 @@ test('welcome route graph includes File Converter in site navigation', function 
 
     expect($navNames)->toContain('Words')
         ->toContain('Clues')
+        ->toContain('Crossword Maker')
         ->toContain('File Converter')
-        ->and($navUrls)->toContain(route('tools.convert'));
+        ->toContain('PDF Printer')
+        ->toContain('File Validator')
+        ->and($navUrls)->toContain(route('tools.maker'))
+        ->and($navUrls)->toContain(route('tools.convert'))
+        ->and($navUrls)->toContain(route('tools.pdf'))
+        ->and($navUrls)->toContain(route('tools.validate'));
 });
 
 test('word catalog carries a canonical, description and CollectionPage ItemList', function () {

@@ -15,7 +15,10 @@ test('the google tag appears exactly once on every layout', function (string $ro
         ->and(substr_count($html, "gtag('config', 'AW-18331227740')"))->toBe(1);
 })->with([
     'welcome page' => ['home', false],
-    'public layout' => ['tools.convert', false],
+    'public layout (converter)' => ['tools.convert', false],
+    'public layout (pdf)' => ['tools.pdf', false],
+    'public layout (validate)' => ['tools.validate', false],
+    'public layout (maker)' => ['tools.maker', false],
     'auth layout' => ['login', false],
     'app layout' => ['crosswords.index', true],
 ]);

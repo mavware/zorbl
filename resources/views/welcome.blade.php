@@ -109,7 +109,10 @@
                         ['name' => 'Trending Puzzles', 'description' => 'The crosswords people are playing right now.', 'url' => route('puzzles.index')],
                         ['name' => 'Words', 'description' => 'Search crossword answers by length and letter pattern.', 'url' => route('words.index')],
                         ['name' => 'Clues', 'description' => 'Browse how constructors have clued any answer.', 'url' => route('clues.index')],
+                        ['name' => 'Crossword Maker', 'description' => 'Design symmetric, diamond, or freestyle crossword grids online for free.', 'url' => route('tools.maker')],
                         ['name' => 'File Converter', 'description' => 'Convert crossword puzzles between .puz, .jpz, and .ipuz formats for free.', 'url' => route('tools.convert')],
+                        ['name' => 'PDF Printer', 'description' => 'Turn .puz, .jpz, and .ipuz files into printable crossword PDFs.', 'url' => route('tools.pdf')],
+                        ['name' => 'File Validator', 'description' => 'Inspect crossword files for symmetry, clue completeness, and format parity.', 'url' => route('tools.validate')],
                     ])->map(fn ($item, $i) => [
                         '@type' => 'SiteNavigationElement',
                         'position' => $i + 1,
@@ -403,6 +406,42 @@
                             <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
                         </span>
                     </a>
+
+                    {{-- Crossword Maker --}}
+                    <a href="{{ route('tools.maker') }}" class="group flex flex-col rounded-2xl border border-line dark:border-zinc-800 bg-panel dark:bg-zinc-900/50 p-8 transition hover:border-amber-500/40 dark:hover:bg-zinc-900">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-500">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z" /></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-ink">Crossword Maker</h3>
+                        <p class="mt-2 text-sm text-ink-faint">Design minis, 15×15 standards, diamonds, or freestyle grids with automatic symmetry, numbering, and starter templates.</p>
+                        <span class="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-500">Make a crossword
+                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </span>
+                    </a>
+
+                    {{-- PDF Printer --}}
+                    <a href="{{ route('tools.pdf') }}" class="group flex flex-col rounded-2xl border border-line dark:border-zinc-800 bg-panel dark:bg-zinc-900/50 p-8 transition hover:border-amber-500/40 dark:hover:bg-zinc-900">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-500">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" /></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-ink">PDF Printer</h3>
+                        <p class="mt-2 text-sm text-ink-faint">Turn <code class="rounded bg-zinc-200 dark:bg-zinc-800 px-1 text-xs text-amber-ink">.puz</code>, <code class="rounded bg-zinc-200 dark:bg-zinc-800 px-1 text-xs text-amber-ink">.jpz</code>, or <code class="rounded bg-zinc-200 dark:bg-zinc-800 px-1 text-xs text-amber-ink">.ipuz</code> files into crisp, print-ready PDFs with custom layouts and an optional answer key.</p>
+                        <span class="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-500">Print to PDF
+                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </span>
+                    </a>
+
+                    {{-- File Validator --}}
+                    <a href="{{ route('tools.validate') }}" class="group flex flex-col rounded-2xl border border-line dark:border-zinc-800 bg-panel dark:bg-zinc-900/50 p-8 transition hover:border-amber-500/40 dark:hover:bg-zinc-900">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-500">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" /></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-ink">File Validator</h3>
+                        <p class="mt-2 text-sm text-ink-faint">Inspect crossword files for rotational symmetry, connectivity, clue completeness, unchecked cells, and cross-format parity.</p>
+                        <span class="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-500">Validate a file
+                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -517,7 +556,10 @@
                     <a href="{{ route('puzzles.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Trending Puzzles</a>
                     <a href="{{ route('words.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Words</a>
                     <a href="{{ route('clues.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Clues</a>
+                    <a href="{{ route('tools.maker') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Maker</a>
                     <a href="{{ route('tools.convert') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Converter</a>
+                    <a href="{{ route('tools.pdf') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">PDF Printer</a>
+                    <a href="{{ route('tools.validate') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Validator</a>
                     <a href="{{ route('help.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Help</a>
                     <a href="{{ route('roadmap.index') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Roadmap</a>
                     <a href="{{ route('legal.terms') }}" class="text-ink-faint hover:text-ink dark:hover:text-zinc-300">Terms</a>

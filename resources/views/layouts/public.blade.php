@@ -66,7 +66,10 @@
                 <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                     <a href="{{ route('words.index') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('Words') }}</a>
                     <a href="{{ route('clues.index') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('Clues') }}</a>
+                    <a href="{{ route('tools.maker') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('Maker') }}</a>
                     <a href="{{ route('tools.convert') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('Converter') }}</a>
+                    <a href="{{ route('tools.pdf') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('PDF Printer') }}</a>
+                    <a href="{{ route('tools.validate') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('Validator') }}</a>
                     <a href="{{ route('help.index') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('Help') }}</a>
                     <a href="{{ route('legal.terms') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('Terms') }}</a>
                     <a href="{{ route('legal.privacy') }}" wire:navigate class="hover:text-zinc-700 dark:hover:text-zinc-300">{{ __('Privacy') }}</a>
